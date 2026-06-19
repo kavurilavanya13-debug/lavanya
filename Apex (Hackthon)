@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexCoach | Full Professional Platform</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #d97706;
+            --bg-light: #fdfdfd;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .active-link {
+            color: var(--accent) !important;
+        }
+
+        .book-btn {
+            background: #111;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: var(--accent);
+        }
+
+        .page {
+            display: none;
+            padding-bottom: 60px;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 8%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 20px;
+        }
+
+        /* ABOUT PAGE - Updated with Dark Hero */
+        .about-hero-dark {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('imgg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero-dark h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .about-hero-dark h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .about-intro {
+            padding: 60px 15% 40px;
+            text-align: center;
+        }
+
+        .about-intro h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-intro h2 span {
+            color: var(--accent);
+        }
+
+        .about-intro p {
+            font-size: 17px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 4 Value Cards Styling */
+        .value-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px 25px;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-border {
+            border: 2px solid #333;
+        }
+
+        .value-card i {
+            font-size: 30px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Timeline Section */
+        .journey-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .journey-section h2 {
+            text-decoration: underline;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: left;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 100px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ddd;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--accent);
+            text-align: right;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: 94px;
+            top: 6px;
+        }
+
+        .timeline-text {
+            padding-left: 20px;
+            font-size: 15px;
+            color: #444;
+        }
+
+        /* PROFILE PAGE */
+        .profile-header {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .philosophy-box {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* CARDS (Blogs & Resources) */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* HOME PAGE HERO */
+        .home-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .home-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .home-hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .learn-more-btn {
+            background: transparent;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: 2px solid white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .learn-more-btn:hover {
+            background: white;
+            color: #333;
+        }
+
+        /* DASHBOARD */
+        .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .dashboard-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .dash-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dash-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+
+        .dash-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+        }
+
+        .card-info h3 {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .card-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        .card-info .positive {
+            color: #059669;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            background: #d1fae5;
+            border-radius: 10px;
+        }
+
+        .card-info .negative {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            background: #fee2e2;
+            border-radius: 10px;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dash-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .dash-box h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #111;
+        }
+
+        .dash-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dash-table th,
+        .dash-table td {
+            padding: 15px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dash-table th {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #fafafa;
+            border-radius: 6px;
+        }
+
+        .dash-table td {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.confirmed {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status.cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* LOGIN PAGE */
+        .login-container {
+            display: flex;
+            min-height: calc(100vh - 65px);
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-top: -40px;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.9)), url('img.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .login-hero-content {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .login-hero-content h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .login-hero-content h2 span {
+            color: var(--accent);
+        }
+
+        .login-hero-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: #fff;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            font-size: 28px;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .login-form .input-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-form .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            background: #fafafa;
+        }
+
+        .login-form .input-field:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn-lg {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
+        }
+
+        .login-btn-lg:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .signup-prompt {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .signup-prompt a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        .login-error {
+            margin-top: 15px;
+            color: #dc2626;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                height: auto;
+                margin-top: 0;
+            }
+
+            .login-left {
+                display: none;
+            }
+
+            .login-right {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')">Apex<span>Coach</span></div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" id="link-home">Home</a>
+            <a onclick="showPage('about')" id="link-about" class="active-link">About</a>
+            <a onclick="showPage('profile')" id="link-profile">Profile</a>
+            <a onclick="showPage('posts')" id="link-posts">All Posts</a>
+            <a onclick="showPage('resources')" id="link-resources">Resources</a>
+            <a onclick="showPage('dashboard')" id="link-dashboard">Dashboard</a>
+            <a onclick="showPage('login')" id="link-login">login</a>
+
+        </div>
+        <button class="book-btn">Book a Call</button>
+    </nav>
+
+    <div id="about" class="page active">
+        <div class="about-hero-dark">
+            <h4>Our Story</h4>
+            <h1>About ApexCoach</h1>
+        </div>
+        <div class="about-intro container">
+            <h2>Empowering Leaders to Build <span>Extraordinary Businesses</span></h2>
+            <p>ApexCoach was born from a simple belief: every leader has untapped potential waiting to be unlocked. We
+                combine world-class coaching methodologies with real-world business experience to help executives,
+                founders, and high-potential leaders achieve results they once thought impossible.</p>
+            <img src="imgg.jpeg" alt="Team Collaboration"
+                style="width: 100%; max-width: 500px; margin: 20px auto; display: block; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="container grid-3">
+            <div class="value-card dark-border"><i>🎖️</i>
+                <h3>Excellence</h3>
+                <p>We hold ourselves and our clients to the highest standards.</p>
+            </div>
+            <div class="value-card dark-border"><i>🧡</i>
+                <h3>Authenticity</h3>
+                <p>Real growth requires honesty, vulnerability, and courage.</p>
+            </div>
+            <div class="value-card dark-border"><i>📖</i>
+                <h3>Continuous Learning</h3>
+                <p>We practice what we preach — always evolving.</p>
+            </div>
+            <div class="value-card dark-border"><i>🌐</i>
+                <h3>Impact</h3>
+                <p>Success is measured by the lives and businesses we transform.</p>
+            </div>
+        </div>
+
+        <div class="journey-section">
+            <h2>Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">Founded ApexCoach after 12 years in Fortune 500 leadership</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">Published bestselling book 'The Leadership Equation'</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2017</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">Launched group coaching programs serving 200+ leaders</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">Expanded to virtual coaching, serving clients across 15 countries</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">ICF PCC certification, 500+ leaders coached milestone</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-dot"></div>
+                    <p class="timeline-text">Launched ApexCoach digital platform and resource library</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile" class="page container" style="background-color: #eee; padding: 20px; border-radius: 8px;">
+        <div class="profile-header">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" class="profile-img">
+            <div>
+                <p class="tag">Lead Coach & Founder</p>
+                <h1>Dr. Victoria Hayes</h1>
+                <p>New York, NY • Available Worldwide</p>
+                <p style="margin-top:15px; color:#555;">With over 15 years of experience in executive leadership at
+                    Fortune 500 companies, Dr. Hayes founded ApexCoach to help leaders transform their businesses and
+                    lives.</p>
+                <button class="book-btn" style="margin-top:20px; background:var(--primary);">✉ Contact</button>
+            </div>
+        </div>
+        <div class="profile-box" style="display:flex; gap:20px; flex-wrap:wrap;">
+            <div class="card"
+                style="flex:1 1 350px; border-radius:12px; padding:20px; background:rgba(255,255,255,0.9); box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+                <h3>Credentials & Experience</h3>
+                <div style="margin-top:15px; display:flex; flex-direction:column; gap:10px;">
+                    <p>🏅 ICF Professional Certified Coach (PCC)</p>
+                    <p>🎓 Harvard Business School, MBA</p>
+                    <p>💼 15+ years Fortune 500 leadership experience</p>
+                    <p>📚 Bestselling author — 'The Leadership Equation'</p>
+                </div>
+            </div>
+            <div class="card"
+                style="flex:1 1 250px; border-radius:12px; padding:20px; background:rgba(255,255,255,0.9); box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+                <h3>Specialties</h3>
+                <div style="margin-top:15px; display:flex; flex-direction:column; gap:10px;">
+                    <p>💼 Executive Leadership</p>
+                    <p>🌐 Global Strategy</p>
+                    <p>📖 Organizational Culture</p>
+                </div>
+            </div>
+            <div class="card"
+                style="flex:1 1 100%; border-radius:12px; padding:20px; background:rgba(255,255,255,0.9); box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+                <h3>Philosophy</h3>
+                <p style="margin-top:10px; font-style:italic;">"I believe every leader has an extraordinary version of
+                    themselves waiting to emerge."</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="posts" class="page container" style="background-color: #b8d5ef; padding: 20px; border-radius: 8px;">
+        <h2 style="margin-bottom:30px;">All Articles</h2>
+        <div style="margin-bottom:20px; text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 20px;">
+                <button class="book-btn" onclick="filterBlogs('all')">All Posts</button>
+                <button class="book-btn" onclick="filterBlogs('coaching')">Coaching</button>
+                <button class="book-btn" onclick="filterBlogs('marketing')">Marketing</button>
+                <button class="book-btn" onclick="filterBlogs('entrepreneurship')">Entrepreneurship</button>
+            </div>
+            <input type="text" id="search-input" placeholder="Search posts..."
+                style="padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px;">
+            <button onclick="searchPosts()" class="book-btn" style="margin-left:10px;">Search</button>
+        </div>
+        <div class="grid-3" id="blog-grid"></div>
+    </div>
+
+    <div id="resources" class="page container" style="background-color: #f0f8ff; padding: 20px; border-radius: 8px;">
+        <h2 style="margin-bottom:30px;">Professional Resources</h2>
+        <div class="grid-3" id="resource-grid"></div>
+    </div>
+
+    <div id="home" class="page">
+        <div class="home-hero">
+            <h1>Empower Your Leadership Journey</h1>
+            <p>Unlock your potential and build extraordinary businesses with ApexCoach. Our expert coaching transforms
+                leaders into visionaries who drive real change.</p>
+            <div class="hero-buttons">
+                <button class="book-btn" onclick="showPage('about')">Start Journey</button>
+                <button class="learn-more-btn" onclick="showPage('profile')">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="page container">
+        <div class="dashboard-header">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here is your business performance at a glance.</p>
+        </div>
+
+        <!-- 4 Statistic Cards -->
+        <div class="dash-cards">
+            <div class="dash-card">
+                <div class="card-icon" style="background: #e0e7ff; color: #1e3a8a;">💰</div>
+                <div class="card-info">
+                    <h3>Total Revenue</h3>
+                    <h2>$45,231</h2>
+                    <span class="positive">+12.5%</span>
+                </div>
+            </div>
+            
+            <div class="dash-card">
+                <div class="card-icon" style="background: #fef3c7; color: #d97706;">👥</div>
+                <div class="card-info">
+                    <h3>Active Clients</h3>
+                    <h2>128</h2>
+                    <span class="positive">+5.2%</span>
+                </div>
+            </div>
+            
+            <div class="dash-card">
+                <div class="card-icon" style="background: #d1fae5; color: #059669;">📅</div>
+                <div class="card-info">
+                    <h3>Sessions Booked</h3>
+                    <h2>42</h2>
+                    <span class="negative">-2.1%</span>
+                </div>
+            </div>
+            
+            <div class="dash-card">
+                <div class="card-icon" style="background: #fce7f3; color: #be185d;">⭐</div>
+                <div class="card-info">
+                    <h3>Client Rating</h3>
+                    <h2>4.9</h2>
+                    <span class="positive">+0.1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Tables Grid -->
+        <div class="dash-grid">
+            <!-- Left Side: Revenue Chart -->
+            <div class="dash-box">
+                <h3>Revenue Growth</h3>
+                <div style="height: 300px; position: relative;">
+                    <!-- This ID matches the initDashboardChart() function in your script -->
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Side: Recent Bookings Table -->
+            <div class="dash-box">
+                <h3>Recent Bookings</h3>
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sarah Jenkins</td>
+                            <td>Mar 12, 2026</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Chen</td>
+                            <td>Mar 14, 2026</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Emma Woods</td>
+                            <td>Mar 15, 2026</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                        </tr>
+                        <tr>
+                            <td>David Wilson</td>
+                            <td>Mar 18, 2026</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lisa Garcia</td>
+                            <td>Mar 20, 2026</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-hero-content">
+                    <h2>Welcome to<br><span>ApexCoach</span> Portal</h2>
+                    <p>Log in to access your personalized dashboard, manage your coaching sessions, and explore exclusive resources designed to accelerate your leadership journey.</p>
+                </div>
+            </div>
+            <div class="login-right">
+                <div class="login-box">
+                    <div class="login-header">
+                        <h2>Sign In</h2>
+                        <p>Welcome back! Please enter your details.</p>
+                    </div>
+                    <form class="login-form" onsubmit="event.preventDefault(); showPage('dashboard');">
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+                        </div>
+                        <div class="login-options">
+                            <label class="remember-me">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="login-btn-lg">Sign In</button>
+                        <p class="login-error" style="display: none;">Invalid credentials. Please try again.</p>
+                    </form>
+                    <div class="signup-prompt">
+                        Don't have an account? <a href="#" onclick="alert('Redirecting to sign up...')">Sign up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="post-detail" class="page container"></div>
+
+    <script>
+        const blogs = [
+            { id: 1, title: "Digital Marketing", category: "marketing", excerpt: "Leading in the digital era.", d: "Dr. Victoria Hayes • March 10, 2026 • 8 min read\n\nDigital Marketing Mastery\n\nFree PDF download\n\nDownload\n\nDigital marketing has evolved from a niche skill to a core competency for every business leader. In 2026, the landscape continues to shift with AI-driven personalization, immersive experiences, and privacy-first strategies.\n\nThe Digital Marketing Framework:\n1. Audience-Centric Strategy: Start with deep customer insights, not assumptions. Use data analytics to understand behavior patterns and pain points.\n\n2. Multi-Channel Integration: Create seamless experiences across social media, email, search, and emerging platforms like TikTok and Clubhouse.\n\n3. Content That Converts: Focus on educational, entertaining, and actionable content that builds trust and authority.\n\n4. Performance Measurement: Track the right metrics - customer lifetime value, engagement rates, and conversion attribution.\n\n5. Ethical AI Usage: Leverage AI for personalization while maintaining transparency and avoiding creepy targeting.\n\nThe Future of Digital Marketing:\n- Voice search optimization\n- AR/VR product experiences\n- Blockchain-based loyalty programs\n- Privacy-preserving advertising\n\nPractical Implementation:\nBegin with an audit of your current digital presence. Identify your strongest channels and double down there before expanding. Remember, consistency beats perfection every time.\n\ndigital marketing\nstrategy\nAI\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "img1.jpeg", author: "Dr. Victoria Hayes", date: "March 10, 2026", readTime: "8 min read" },
+            { id: 2, title: "SEO Strategies", category: "marketing", excerpt: "How to manage growth.", d: "John Smith • March 8, 2026 • 6 min read\n\nSEO Strategies for 2026\n\nFree PDF download\n\nDownload\n\nSEO isn't dead — it's just getting smarter. With Google's AI-powered algorithms and the rise of voice search, successful SEO requires a holistic approach that goes beyond keywords.\n\nTechnical SEO Foundation:\n- Core Web Vitals optimization for page speed and user experience\n- Mobile-first indexing and responsive design\n- Schema markup for rich snippets and featured results\n- HTTPS security and SSL certificates\n\nContent SEO Strategy:\n1. Topic clusters over keyword stuffing: Create pillar pages and supporting content\n2. E-A-T signals: Demonstrate expertise, authoritativeness, and trustworthiness\n3. User intent matching: Answer questions, not just rank for terms\n4. Long-form content that provides comprehensive value\n\nOff-Page SEO Tactics:\n- High-quality backlink building through content partnerships\n- Social signals and brand mentions\n- Local SEO for brick-and-mortar businesses\n- International SEO for global expansion\n\nVoice Search Optimization:\n- Natural language processing\n- Question-based content\n- Featured snippet targeting\n- Local pack optimization\n\nMeasuring SEO Success:\nTrack organic traffic growth, keyword rankings, conversion rates, and domain authority. Use tools like Google Analytics, Search Console, and SEMrush for comprehensive insights.\n\nSEO\nsearch engine optimization\ncontent marketing\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "img2.jpeg", author: "John Smith", date: "March 8, 2026", readTime: "6 min read" },
+            { id: 3, title: "Leadership Coaching", category: "coaching", excerpt: "Explore five proven leadership models used by Fortune 500 companies.", d: "Dr. Victoria Hayes • March 10, 2026 • 8 min read\n\nLeadership Framework Workbook\n\nFree PDF download\n\nDownload\n\nLeadership is the cornerstone of every successful organization. Yet many executives rely on intuition rather than proven frameworks. In this comprehensive guide, we explore five leadership models that have been tested and refined across Fortune 500 companies.\n\n1. Situational Leadership (Hersey & Blanchard)\nThis model teaches leaders to adapt their style based on the maturity and competence of their team members. A new hire needs direction; a seasoned expert needs delegation. The key is reading the room and adjusting your approach.\n\n2. Transformational Leadership\nGreat leaders don't just manage — they transform. This framework focuses on inspiring followers through vision, intellectual stimulation, and individualized consideration. It's the model behind some of the most iconic business turnarounds in history.\n\n3. Servant Leadership\nPopularized by Robert Greenleaf, this approach flips the hierarchy. Leaders serve their teams first, removing obstacles and empowering people to do their best work. Companies like Southwest Airlines and Starbucks have thrived under this philosophy.\n\n4. Adaptive Leadership (Heifetz)\nIn a world of constant disruption, adaptive leaders thrive. This framework distinguishes between technical challenges (solvable with existing knowledge) and adaptive challenges (requiring new learning and mindset shifts).\n\n5. Level 5 Leadership (Jim Collins)\nFrom \"Good to Great,\" Level 5 leaders combine personal humility with fierce professional resolve. They channel ambition toward the organization, not themselves, creating enduring greatness.\n\nPractical Application:\nStart by assessing which framework resonates most with your current challenges. Then commit to practicing one model for 90 days before layering in another. Leadership development is a marathon, not a sprint.\n\nleadership\nframeworks\nexecutive\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://tse1.mm.bing.net/th/id/OIP.vdJYkUtCu6awqRuW3lkxUAHaEb?rs=1&pid=ImgDetMain&o=7&rm=3", author: "Dr. Victoria Hayes", date: "March 10, 2026", readTime: "8 min read" },
+            { id: 4, title: "Leadership", category: "coaching", excerpt: "Getting more done in less time.", d: "Emily Johnson • March 7, 2026 • 5 min read\n\nProductivity Leadership\n\nFree PDF download\n\nDownload\n\nEffective leadership isn't about working harder — it's about working smarter. In today's fast-paced business environment, leaders who master productivity principles create competitive advantages for their organizations.\n\nThe Productivity Leadership Mindset:\n1. Focus on high-impact activities: Identify the 20% of tasks that drive 80% of results\n2. Delegate strategically: Empower your team by giving them ownership, not just tasks\n3. Time blocking: Schedule your day around priorities, not urgencies\n4. Energy management: Recognize that productivity follows energy patterns\n\nBuilding a Productive Team Culture:\n- Set clear expectations and measurable goals\n- Create systems and processes that reduce friction\n- Foster accountability without micromanagement\n- Celebrate progress and learn from failures\n\nTechnology for Productivity:\n- Project management tools like Asana or Monday.com\n- Communication platforms that reduce email overload\n- AI assistants for routine tasks\n- Analytics dashboards for real-time insights\n\nCommon Productivity Pitfalls:\n- Multitasking myth: Focus on one thing at a time\n- Perfection paralysis: Done is better than perfect\n- Meeting overload: Make every meeting count\n- Digital distractions: Create focus zones and boundaries\n\nMeasuring Leadership Productivity:\nTrack team output, project completion rates, employee satisfaction, and business outcomes. Use quarterly reviews to adjust strategies and celebrate wins.\n\nleadership\nproductivity\nteam management\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "img4.jpeg", author: "Emily Johnson", date: "March 7, 2026", readTime: "5 min read" },
+            { id: 5, title: "Entrepreneurship", category: "entrepreneurship", excerpt: "Securing capital for startups.", d: "Michael Brown • March 9, 2026 • 7 min read\n\nStartup Funding Strategies\n\nFree PDF download\n\nDownload\n\nSecuring capital is one of the biggest challenges entrepreneurs face. But with the right strategy and preparation, you can attract investors who believe in your vision and provide the resources to scale.\n\nBootstrapping First:\nBefore seeking external funding, maximize what you can do with limited resources. This builds resilience and proves market validation before approaching investors.\n\nTypes of Startup Funding:\n1. Friends and Family: Quick access but can strain relationships\n2. Angel Investors: Individual investors providing capital and mentorship\n3. Venture Capital: Institutional investors for high-growth potential\n4. Crowdfunding: Community support through platforms like Kickstarter\n5. Grants and Competitions: Non-dilutive funding from government and foundations\n\nThe Perfect Pitch:\n- Problem-solution fit: Clearly articulate the pain point and your unique solution\n- Market opportunity: Demonstrate market size and growth potential\n- Traction metrics: Show user growth, revenue, and engagement\n- Team strength: Highlight complementary skills and experience\n- Financial projections: Realistic numbers backed by assumptions\n\nDue Diligence Preparation:\n- Clean financials and legal documents\n- Intellectual property protection\n- Customer validation and testimonials\n- Competitive analysis and differentiation\n- Scalability roadmap\n\nPost-Funding Strategy:\nUse capital wisely for product development, team expansion, and market penetration. Maintain investor communication and hit milestones to build trust for future rounds.\n\nentrepreneurship\nfunding\nstartups\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "img5.jpeg", author: "Michael Brown", date: "March 9, 2026", readTime: "7 min read" },
+            { id: 6, title: "Entrepreneurship", category: "entrepreneurship", excerpt: "Be seen on Google.", d: "Sarah Davis • March 6, 2026 • 9 min read\n\nGoogle Visibility Mastery\n\nFree PDF download\n\nDownload\n\nIn the digital age, being seen on Google is crucial for business success. Whether you're a local service provider or an e-commerce giant, mastering Google visibility drives organic traffic and customer acquisition.\n\nLocal SEO Fundamentals:\n- Google My Business optimization with complete profile information\n- Consistent NAP (Name, Address, Phone) across all directories\n- Customer reviews and reputation management\n- Local keyword targeting and content creation\n\nOrganic Search Strategy:\n1. Keyword research using tools like Ahrefs and SEMrush\n2. On-page optimization: Title tags, meta descriptions, headers\n3. Technical SEO: Site speed, mobile-friendliness, XML sitemaps\n4. Content marketing: Blog posts, whitepapers, case studies\n\nGoogle Ads Integration:\n- Remarketing campaigns for website visitors\n- Local search ads for geographic targeting\n- Shopping ads for e-commerce products\n- Display ads for brand awareness\n\nAnalytics and Measurement:\n- Google Analytics for traffic analysis\n- Search Console for search performance\n- Conversion tracking and pixel implementation\n- A/B testing for continuous optimization\n\nStaying Ahead of Algorithm Changes:\nGoogle updates algorithms frequently. Focus on creating genuine value for users rather than gaming the system. Build authority through quality content and backlinks.\n\nGoogle\nSEO\nvisibility\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://tse3.mm.bing.net/th/id/OIP.OIwPphAp2b_hrVYnY7WFeQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3", author: "Sarah Davis", date: "March 6, 2026", readTime: "9 min read" },
+            { id: 7, title: "Marketing", category: "marketing", excerpt: "The power of strategic marketing.", d: "David Wilson • March 11, 2026 • 6 min read\n\nStrategic Marketing Excellence\n\nFree PDF download\n\nDownload\n\nStrategic marketing goes beyond tactics — it's about creating a cohesive plan that aligns with business objectives and delivers measurable results. In this guide, we explore how to build marketing strategies that drive growth.\n\nThe Strategic Marketing Process:\n1. Situation Analysis: SWOT, market research, competitor analysis\n2. Goal Setting: SMART objectives aligned with business goals\n3. Target Audience Definition: Buyer personas and segmentation\n4. Positioning Strategy: Unique value proposition and brand messaging\n5. Marketing Mix: Product, price, place, promotion alignment\n\nContent Marketing Strategy:\n- Content pillars based on audience needs\n- Multi-format content: blogs, videos, podcasts, infographics\n- SEO-optimized content that attracts and converts\n- Content distribution across owned and earned channels\n\nDigital Marketing Integration:\n- Social media strategy for each platform\n- Email marketing automation and segmentation\n- Paid advertising with clear KPIs\n- Influencer partnerships and brand collaborations\n\nMeasurement and Optimization:\n- Marketing attribution models\n- ROI calculation for each channel\n- A/B testing and conversion optimization\n- Quarterly strategy reviews and adjustments\n\nBuilding a Marketing Team:\n- Define roles and responsibilities\n- Invest in training and development\n- Foster collaboration between sales and marketing\n- Create a culture of experimentation and learning\n\nmarketing strategy\nbrand positioning\ngrowth\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://media.istockphoto.com/id/2038248220/photo/social-media-marketing-inscription-made-with-wooden-letters-top-view-social-media-marketing.webp?a=1&b=1&s=612x612&w=0&k=20&c=rQhhvEiA7QrqfHDXa2v3FTsp-YsnJpV1MPfm5Nj9mF0=", author: "David Wilson", date: "March 11, 2026", readTime: "6 min read" },
+            { id: 8, title: "Coaching", category: "coaching", excerpt: "Finding the right culture fit.", d: "Lisa Garcia • March 5, 2026 • 8 min read\n\nCulture Fit Coaching\n\nFree PDF download\n\nDownload\n\nFinding the right culture fit is crucial for long-term success in any organization. As a coach, helping clients navigate cultural dynamics can make the difference between thriving and struggling in their roles.\n\nUnderstanding Organizational Culture:\n- Visible elements: dress code, office layout, rituals\n- Invisible elements: values, beliefs, assumptions\n- Cultural dimensions: power distance, individualism vs. collectivism\n- Subcultures within departments and teams\n\nAssessing Culture Fit:\n1. Values alignment: Personal values vs. company values\n2. Work style preferences: Autonomy vs. structure\n3. Communication patterns: Direct vs. indirect\n4. Decision-making processes: Consensus vs. hierarchical\n\nThe Culture Fit Interview Process:\n- Behavioral questions about past experiences\n- Situational questions about handling conflicts\n- Company culture presentations and Q&A\n- Reference checks with cultural insights\n\nCoaching Clients Through Culture Shock:\n- Recognize signs of culture mismatch\n- Develop adaptation strategies\n- Build resilience and flexibility\n- Identify when to stay or when to leave\n\nBuilding Inclusive Cultures:\n- Diversity, equity, and inclusion initiatives\n- Psychological safety for open communication\n- Growth mindset and learning culture\n- Recognition and reward systems\n\nMeasuring Culture Success:\nTrack employee engagement, retention rates, productivity, and innovation. Use surveys, exit interviews, and performance metrics to assess cultural health.\n\norganizational culture\ncoaching\nteam dynamics\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://media.istockphoto.com/id/2211120882/photo/productivity-and-efficiency-concept-businesswoman-adjusting-virtual-slider-from-min-to-max.webp?a=1&b=1&s=612x612&w=0&k=20&c=ERHmWPCuZ4q8XT-W9-69DW-Hxbcev_nrcKyafEDu87U=", author: "Lisa Garcia", date: "March 5, 2026", readTime: "8 min read" },
+            { id: 9, title: "Marketing", category: "marketing", excerpt: "How to go viral in 2026.", d: "Robert Miller • March 12, 2026 • 7 min read\n\nViral Marketing in 2026\n\nFree PDF download\n\nDownload\n\nGoing viral isn't luck — it's strategy. In 2026, with algorithm changes and audience fragmentation, creating viral content requires understanding platform dynamics and human psychology.\n\nThe Psychology of Virality:\n- Emotional triggers: surprise, joy, anger, awe\n- Social currency: content that makes people look good\n- Practical value: useful, actionable information\n- Storytelling: narratives that resonate deeply\n\nPlatform-Specific Strategies:\n1. TikTok: Short, authentic, trend-jacking content\n2. Instagram: Visual storytelling and Reels optimization\n3. LinkedIn: Thought leadership and professional insights\n4. Twitter/X: Real-time conversations and timely commentary\n\nContent Creation Framework:\n- Hook in first 3 seconds\n- Build curiosity and anticipation\n- Deliver value or entertainment\n- Call to action for engagement\n\nViral Campaign Planning:\n- Define objectives and success metrics\n- Audience research and persona development\n- Content calendar with viral hooks\n- Cross-platform amplification strategy\n\nMeasurement and Scaling:\n- Engagement rates and share metrics\n- Audience growth and reach expansion\n- Conversion tracking from viral traffic\n- Follow-up content to capitalize on momentum\n\nEthical Viral Marketing:\nAvoid manipulation and focus on genuine value. Build authentic relationships rather than one-hit wonders. Viral success should enhance your brand, not damage it.\n\nviral marketing\nsocial media\ncontent strategy\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://tse3.mm.bing.net/th/id/OIP.3zinLuAlAZmEbukB62e6tAHaEK?w=1536&h=864&rs=1&pid=ImgDetMain&o=7&rm=3", author: "Robert Miller", date: "March 12, 2026", readTime: "7 min read" },
+            { id: 10, title: "Coaching", category: "coaching", excerpt: "Mental resilience for leaders.", d: "Jennifer Martinez • March 4, 2026 • 10 min read\n\nMental Resilience Coaching\n\nFree PDF download\n\nDownload\n\nLeadership demands mental toughness. In times of crisis, uncertainty, and constant change, resilient leaders not only survive but thrive. This guide explores building mental resilience for sustained leadership success.\n\nThe Resilience Mindset:\n1. Growth mindset: Challenges as opportunities for learning\n2. Self-awareness: Understanding your triggers and responses\n3. Emotional intelligence: Managing yourself and others\n4. Optimism with realism: Hopeful yet grounded perspective\n\nBuilding Mental Resilience:\n- Stress management techniques: meditation, exercise, sleep\n- Cognitive reframing: Changing negative thought patterns\n- Social support networks: Mentors, peers, and communities\n- Continuous learning: Adapting to new information and situations\n\nLeadership Resilience Strategies:\n- Decision-making under pressure\n- Managing team anxiety during change\n- Maintaining work-life boundaries\n- Bouncing back from setbacks\n\nThe Neuroscience of Resilience:\n- Neuroplasticity: Brain's ability to rewire itself\n- Stress response regulation: Fight, flight, or flow\n- Dopamine and reward systems: Building positive habits\n- Default mode network: Reflection and creativity\n\nCoaching Techniques for Resilience:\n- Mindfulness practices and breathing exercises\n- Journaling for self-reflection\n- Role-playing challenging scenarios\n- Building support systems and accountability\n\nMeasuring Resilience Growth:\nTrack progress through self-assessment tools, feedback from others, and performance during challenging times. Resilience is built through consistent practice.\n\nmental resilience\nleadership\ncoaching\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://th.bing.com/th/id/OIP.MwzHWcjGLxRgPeqMgU62CwHaE_?w=188&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", author: "Jennifer Martinez", date: "March 4, 2026", readTime: "10 min read" },
+            { id: 11, title: "Entrepreneurship", category: "entrepreneurship", excerpt: "Planning your business sale.", d: "James Anderson • March 13, 2026 • 6 min read\n\nBusiness Exit Strategy\n\nFree PDF download\n\nDownload\n\nPlanning your business exit is as important as starting the business. A well-executed exit can maximize value and ensure a smooth transition for stakeholders.\n\nExit Strategy Options:\n1. Strategic acquisition: Selling to a competitor or industry player\n2. IPO: Going public for liquidity and growth capital\n3. Management buyout: Selling to existing management team\n4. Employee stock ownership plan (ESOP): Transferring ownership to employees\n5. Family succession: Passing to next generation\n\nPreparing for Exit:\n- Financial readiness: Clean books, strong cash flow, scalable operations\n- Operational excellence: Documented processes, key talent retention\n- Strategic positioning: Market leadership, competitive advantages\n- Legal compliance: Intellectual property, contracts, regulatory requirements\n\nValuation Preparation:\n- Financial metrics: Revenue growth, profitability, EBITDA multiples\n- Strategic value: Market position, customer relationships, technology\n- Risk assessment: Dependencies on key people or customers\n- Growth potential: Expansion opportunities for buyers\n\nThe Exit Process:\n- Confidentiality agreements and due diligence\n- Data room preparation with due diligence materials\n- Buyer identification and outreach\n- Negotiation and deal structuring\n- Transition planning and knowledge transfer\n\nPost-Exit Considerations:\n- Non-compete agreements and consulting roles\n- Wealth management and tax planning\n- Next chapter planning: retirement or new ventures\n- Legacy and impact assessment\n\nentrepreneurship\nexit strategy\nbusiness valuation\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://www.caltrix.asia/wp-content/uploads/2020/11/16.png", author: "James Anderson", date: "March 13, 2026", readTime: "6 min read" },
+            { id: 12, title: "Marketing", category: "marketing", excerpt: "Maximizing ad spend.", d: "Linda Taylor • March 3, 2026 • 5 min read\n\nEmail Marketing Mastery\n\nFree PDF download\n\nDownload\n\nEmail marketing remains one of the most effective digital marketing channels, with higher ROI than social media and paid search. In 2026, personalization and automation are key to cutting through inbox clutter.\n\nEmail Strategy Fundamentals:\n1. List building: Ethical acquisition and segmentation\n2. Content strategy: Value-driven, not sales-focused\n3. Design optimization: Mobile-responsive and brand-consistent\n4. Send timing: Data-driven scheduling for maximum opens\n\nPersonalization at Scale:\n- Dynamic content based on behavior and preferences\n- Automated triggers for lifecycle emails\n- AI-powered subject lines and send times\n- Predictive analytics for engagement optimization\n\nAutomation Workflows:\n- Welcome series for new subscribers\n- Re-engagement campaigns for inactive users\n- Abandoned cart recovery sequences\n- Post-purchase follow-up and upsell flows\n\nPerformance Optimization:\n- A/B testing: Subject lines, content, send times\n- Analytics tracking: Open rates, click-through rates, conversions\n- List hygiene: Regular cleaning and preference management\n- Compliance: GDPR, CAN-SPAM, and privacy regulations\n\nAdvanced Email Tactics:\n- Interactive emails with polls and quizzes\n- Video content integration\n- SMS and email integration\n- AI chatbots for immediate responses\n\nMeasuring Email Success:\nBeyond open rates, focus on revenue attribution, customer lifetime value, and unsubscribe rates. Use multi-touch attribution to understand the full customer journey.\n\nemail marketing\nautomation\npersonalization\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://images.unsplash.com/opengraph/1x1.png?mark=https:%2F%2Fimages.unsplash.com%2Fopengraph%2Flogo.png&mark-w=64&mark-align=top%2Cleft&mark-pad=50&h=630&w=1200&blend=https:%2F%2Fimages.unsplash.com%2Fphoto-1705484228982-fd9655904a07%3Fcrop%3Dfaces%252Cedges%26h%3D630%26w%3D1200%26blend%3D000000%26blend-mode%3Dnormal%26blend-alpha%3D10%26mark-w%3D750%26mark-align%3Dmiddle%252Ccenter%26mark%3Dhttps%253A%252F%252Fimages.unsplash.com%252Fopengraph%252Fsearch-input.png%253Fw%253D750%2526h%253D84%2526txt%253Demail%252Bmarketing%252Bservices%2526txt-pad%253D80%2526txt-align%253Dmiddle%25252Cleft%2526txt-color%253D%252523000000%2526txt-size%253D40%2526txt-width%253D660%2526txt-clip%253Dellipsis%2526auto%253Dformat%2526fit%253Dcrop%2526q%253D60%26auto%3Dformat%26fit%3Dcrop%26q%3D60%26ixid%3DM3wxMjA3fDB8MXxzZWFyY2h8Nnx8ZW1haWwlMjBtYXJrZXRpbmclMjBzZXJ2aWNlc3xlbnwwfHx8fDE3NDk3NDgwMzl8MA%26ixlib%3Drb-4.1.0&blend-w=1&auto=format&fit=crop&q=60", author: "Linda Taylor", date: "March 3, 2026", readTime: "5 min read" },
+            { id: 13, title: "Coaching", category: "coaching", excerpt: "Maximizing ad spend.", d: "William Thomas • March 14, 2026 • 9 min read\n\nProductivity Coaching Framework\n\nFree PDF download\n\nDownload\n\nProductivity coaching helps individuals and teams achieve more with less effort. By identifying bottlenecks, building systems, and developing habits, coaches can transform how people work and live.\n\nThe Productivity Assessment:\n1. Time audit: Track how time is actually spent\n2. Energy mapping: Identify peak performance periods\n3. Goal alignment: Personal and professional objectives\n4. System evaluation: Current tools and processes\n\nProductivity Frameworks:\n- Getting Things Done (GTD): Capture, clarify, organize, reflect\n- Pomodoro Technique: Focused work intervals with breaks\n- Eisenhower Matrix: Urgent vs. important prioritization\n- Pareto Principle: 80/20 rule for maximum impact\n\nBuilding Productive Habits:\n- Start small: One habit change at a time\n- Habit stacking: Attach new habits to existing routines\n- Accountability systems: Trackers and coach check-ins\n- Environment design: Remove distractions, create focus zones\n\nDigital Productivity Tools:\n- Task management: Todoist, Things, OmniFocus\n- Time tracking: Toggl, RescueTime\n- Note-taking: Notion, Evernote, Roam Research\n- Automation: Zapier, IFTTT for workflow optimization\n\nTeam Productivity Coaching:\n- Meeting efficiency: Agendas, time limits, action items\n- Communication protocols: Async vs. sync decisions\n- Project management: Agile, Kanban, Scrum\n- Performance metrics: Output vs. input measurement\n\nOvercoming Productivity Blocks:\n- Procrastination: Break tasks into micro-steps\n- Perfectionism: Ship early, iterate often\n- Multitasking: Single-tasking for deep work\n- Burnout prevention: Regular breaks and boundaries\n\nproductivity\ncoaching\nhabits\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://rightprose.co/wp-content/uploads/2016/12/What-is-Productivity-Coaching.png", author: "William Thomas", date: "March 14, 2026", readTime: "9 min read" },
+            { id: 14, title: "Entrepreneur", category: "entrepreneurship", excerpt: "Maximizing ad spend.", d: "Barbara Jackson • March 2, 2026 • 7 min read\n\nScaling Your Business\n\nFree PDF download\n\nDownload\n\nScaling a business requires strategic thinking, operational excellence, and the right systems. This guide explores the key principles and practices for sustainable business growth.\n\nScaling Readiness Assessment:\n- Product-market fit validation\n- Financial stability and cash flow management\n- Team capability and leadership bandwidth\n- Operational scalability and systems\n\nThe Scaling Framework:\n1. People: Hire slow, fire fast; build a scalable team structure\n2. Processes: Document and automate core business processes\n3. Technology: Invest in tools that scale with your growth\n4. Culture: Maintain company values as you grow\n\nFinancial Scaling Strategies:\n- Unit economics and profitability analysis\n- Funding strategies for different growth stages\n- Cash flow management and working capital\n- Financial forecasting and scenario planning\n\nOperational Scaling:\n- Supply chain optimization\n- Customer service systems\n- Quality control processes\n- Risk management frameworks\n\nTeam Scaling Challenges:\n- Leadership development and succession planning\n- Communication across growing teams\n- Performance management systems\n- Company culture preservation\n\nTechnology for Scaling:\n- Cloud infrastructure and SaaS solutions\n- Automation and AI integration\n- Data analytics and business intelligence\n- Customer relationship management systems\n\nMeasuring Scale Success:\nTrack revenue growth, customer acquisition cost, lifetime value, employee satisfaction, and market share. Use key performance indicators to guide decisions.\n\nbusiness scaling\ngrowth\nentrepreneurship\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://media.istockphoto.com/id/1492793690/vector/scaling-your-business-increase-and-expand-boundaries-of-companys-activities-successful.jpg?s=1024x1024&w=is&k=20&c=oTBGgHVHGjmi_cBT3LXZuIpo-eQ9fYEtB7o7s1qv82g=", author: "Barbara Jackson", date: "March 2, 2026", readTime: "7 min read" },
+            { id: 15, title: "Paid Ads ROI", category: "marketing", excerpt: "Maximizing ad spend.", d: "Richard White • March 1, 2026 • 8 min read\n\nPaid Advertising ROI Optimization\n\nFree PDF download\n\nDownload\n\nPaid advertising can drive rapid growth, but only if you maximize ROI. In 2026, with rising costs and privacy changes, strategic paid media management is more critical than ever.\n\nROI Fundamentals:\n- Customer acquisition cost (CAC) vs. customer lifetime value (LTV)\n- Attribution modeling: First-touch, last-touch, multi-touch\n- Conversion tracking and pixel implementation\n- Incrementality testing: Prove ad impact vs. organic\n\nPlatform Strategy:\n1. Google Ads: Search, display, shopping, video\n2. Meta (Facebook/Instagram): Audience targeting, creative optimization\n3. LinkedIn: B2B targeting and lead generation\n4. TikTok: Viral potential and younger demographics\n\nCampaign Optimization:\n- Keyword research and negative keyword management\n- Ad copy testing and creative optimization\n- Landing page optimization for conversion\n- Bid strategy and budget allocation\n\nAdvanced Tactics:\n- Retargeting and lookalike audiences\n- Dynamic creative and automated bidding\n- Cross-platform attribution\n- Privacy-compliant tracking solutions\n\nMeasurement and Analytics:\n- Dashboard setup for real-time monitoring\n- A/B testing frameworks\n- Budget pacing and performance forecasting\n- Competitive analysis and benchmarking\n\nScaling Paid Ads Profitably:\n- Identify winning campaigns and scale budget\n- Optimize for efficiency before volume\n- Test new platforms and audiences\n- Monitor for ad fatigue and refresh creative\n\npaid advertising\nROI\noptimization\n\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://th.bing.com/th/id/OIP.GH6jRwcbhO0Whq9baNkYWAHaE3?w=252&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3", author: "Richard White", date: "March 1, 2026", readTime: "8 min read" },
+            { id: 16, title: "Remote Team Playbook", category: "leadership", excerpt: "Building high-performance remote teams requires intentional design beyond just tools.", d: "Marcus Chen\n•\nFebruary 28, 2026\n•\n7 min read\nRemote Team Playbook\n\nFree PDF download\n\nDownload\nRemote work is no longer a perk — it's a reality. But building a high-performance remote team requires intentional design, not just Zoom calls and Slack channels.\n\nThe Foundation: Trust Architecture\nRemote teams run on trust. Build it through radical transparency, consistent communication rhythms, and vulnerable leadership. Share context, not just instructions.\n\nCommunication Cadence That Works:\n- Daily async standups (written, 5 minutes) - Weekly 1:1s (30 min, relationship-focused) - Bi-weekly team syncs (60 min, strategic) - Monthly retrospectives (90 min, culture-focused) - Quarterly offsites (in-person when possible)\n\nThe Remote Performance Framework:\n1. Define clear outcomes, not activities 2. Measure results, not hours 3. Create visibility through shared dashboards 4. Celebrate wins publicly, coach privately 5. Invest in relationships outside of work tasks\n\nTools Are Not Strategy:\nHaving Notion, Slack, and Asana doesn't make you effective remotely. Culture, clarity, and connection do. Tools are amplifiers of your existing practices — good or bad.\n\nCommon Pitfalls:\n- Over-scheduling: Meeting fatigue kills productivity - Under-communicating: What's obvious to you isn't obvious to them - Ignoring timezone equity: Rotate meeting times fairly - Forgetting human connection: Make space for non-work conversations\n\nremote work\nteams\nculture\nWant personalized coaching?\nBook a free discovery call and let's discuss your growth goals.\n\nBook a Call", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500", author: "Marcus Chen", date: "February 28, 2026", readTime: "7 min read" }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderBlogs(list) {
+            const bGrid = document.getElementById('blog-grid');
+            bGrid.innerHTML = '';
+            list.forEach(b => {
+                bGrid.innerHTML += `<div class="card" onclick="showPost(${b.id})" style="cursor:pointer;"><img src="${b.img}" alt="${b.title}" style="width:100%; height:200px; object-fit:cover;"><div class="card-body"><span class="tag">${b.category}</span><h3>${b.title}</h3><p>${b.excerpt}</p></div></div>`;
+            });
+        }
+
+        function filterBlogs(cat) {
+            currentFilter = cat;
+            const filtered = blogs.filter(b => currentFilter === 'all' || b.category === currentFilter);
+            renderBlogs(filtered);
+        }
+
+        function searchPosts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = blogs.filter(b => {
+                const matchesFilter = currentFilter === 'all' || b.category === currentFilter;
+                const matchesSearch = !query || b.title.toLowerCase().includes(query) || b.excerpt.toLowerCase().includes(query) || b.category.toLowerCase().includes(query);
+                return matchesFilter && matchesSearch;
+            });
+            renderBlogs(filtered);
+        }
+
+        function showPost(id) {
+            const post = blogs.find(b => b.id === id);
+            const formattedD = post.d.replace(/\n/g, '<br>');
+            document.getElementById('post-detail').innerHTML = `
+            <h1>${post.title}</h1>
+            <p style="font-size:14px; color:#666; margin:10px 0;">${post.author} • ${post.date} • ${post.readTime}</p>
+            <img src="${post.img}" alt="${post.title}" style="width:100%; max-width:600px; margin:20px 0;">
+            <p style="font-size:18px; line-height:1.6;">${formattedD}</p>
+            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="book-btn" onclick="alert('Downloading PDF...')">Download PDF</button>
+                <button class="book-btn" style="background:#d97706;" onclick="alert('Booking a call...')">Book a Call</button>
+                <button class="book-btn" style="background:#555;" onclick="showPage('posts')">Back to posts</button>
+            </div>
+        `;
+            showPage('post-detail');
+        }
+
+        let chartInitialized = false;
+
+        function showPage(pageId) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active-link"));
+            document.getElementById(pageId).classList.add("active");
+            if (document.getElementById('link-' + pageId)) document.getElementById('link-' + pageId).classList.add("active-link");
+            window.scrollTo(0, 0);
+
+            if (pageId === 'dashboard' && !chartInitialized) {
+                initDashboardChart();
+                chartInitialized = true;
+            }
+        }
+
+        function initDashboardChart() {
+            if (!document.getElementById('revenueChart')) return;
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: [32000, 35000, 30000, 42000, 39000, 45231],
+                        borderColor: '#1e3a8a',
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#d97706',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#d97706',
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111',
+                            padding: 12,
+                            titleFont: { size: 14, family: 'Inter' },
+                            bodyFont: { size: 14, family: 'Inter' },
+                            displayColors: false,
+                            callbacks: {
+                                label: function (context) {
+                                    return '$' + context.parsed.y.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { borderDash: [5, 5], color: '#eee' },
+                            ticks: {
+                                callback: function (value) { return '$' + value / 1000 + 'k'; },
+                                font: { family: 'Inter', color: '#666' }
+                            },
+                            border: { display: false }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', color: '#666' } },
+                            border: { display: false }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            });
+        }
+
+        function init() {
+            renderBlogs(blogs);
+
+            const rGrid = document.getElementById('resource-grid');
+            for (let i = 1; i <= 12; i++) {
+                const blog = blogs[i - 1];
+                rGrid.innerHTML += `<div class="card"><div class="card-body"><h3>${blog.title}</h3><p>${blog.excerpt}</p><button class="book-btn" style="margin-top:10px; width:100%;">Download PDF</button></div></div>`;
+            }
+        }
+
+        init();
+    </script>
+    <div id="login" class="page">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-hero-content">
+                    <h2>Welcome to Apex<span>Coach</span></h2>
+                    <p>Log in to access your personalized executive dashboard, track your progress, and unlock exclusive
+                        leadership resources tailored to your growth journey.</p>
+                </div>
+            </div>
+            <div class="login-right">
+                <div class="login-box">
+                    <div class="login-header">
+                        <h2>Member Login</h2>
+                        <p>Welcome back! Please enter your details.</p>
+                    </div>
+
+                    <form onsubmit="loginUser(event)" class="login-form">
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="loginEmail" class="input-field" placeholder="Enter your email"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" class="input-field" placeholder="••••••••"
+                                required>
+                        </div>
+
+                        <div class="login-options">
+                            <label class="remember-me">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password" onclick="alert('Password reset link sent!')">Forgot
+                                password?</a>
+                        </div>
+
+                        <button type="button" class="login-btn-lg" onclick="showPage('dashboard')">
+                            Sign In
+                        </button>
+
+                        <p id="login-msg" class="login-error"></p>
+                    </form>
+
+                    <p class="signup-prompt">Don't have an account? <a href="#"
+                            onclick="alert('Contact administration to setup your account.')">Request Access</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
